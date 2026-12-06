@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — Grim Gang Games</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Barlow:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <style>
+    .lost { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 40px 20px; }
+    .lost img { width: min(320px, 70vw); margin: 0 auto; mix-blend-mode: lighten; animation: flicker 5s infinite;
+      -webkit-mask-image: radial-gradient(circle closest-side, #000 92%, transparent 100%);
+      mask-image: radial-gradient(circle closest-side, #000 92%, transparent 100%); }
+    .lost h1 { font-size: clamp(96px, 22vw, 180px); line-height: .85; margin: 24px 0 8px; }
+    .lost .kicker { margin-bottom: 12px; }
+    .lost p.sub { color: var(--bone-dim); margin: 0 auto 30px; max-width: 440px; }
+  </style>
+</head>
+<body>
+  <main class="lost">
+    <div>
+      <img src="/assets/img/hero.jpg" alt="Grim Gang Games logo">
+      <h1>404</h1>
+      <p class="kicker">The reaper took this page.</p>
+      <p class="sub">Whatever was here has been claimed.<br>Head back before it comes for you too.</p>
+      <a class="btn" href="/">Back to safety</a>
+    </div>
+  </main>
+</body>
+</html>
