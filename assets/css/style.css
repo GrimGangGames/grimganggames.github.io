@@ -88,6 +88,12 @@ section[id], main[id] { scroll-margin-top: var(--nav-h, 86px); }
 .nav__links { display: flex; flex-wrap: wrap; gap: 30px; font-family: var(--f-display); font-weight: 500; font-size: 16px; letter-spacing: .08em; text-transform: uppercase; }
 .nav__links a { color: var(--bone); }
 .nav__links a:hover, .nav__links a[aria-current="true"] { color: var(--red); }
+.nav__toggle { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 10px; background: none; border: 1px solid var(--line-2); cursor: pointer; }
+.nav__toggle span { display: block; height: 2px; background: var(--bone); transition: transform .2s var(--ease), opacity .2s; }
+.nav__toggle:hover span { background: var(--red); }
+.nav.is-open .nav__toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav.is-open .nav__toggle span:nth-child(2) { opacity: 0; }
+.nav.is-open .nav__toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 /* ---------- hero ---------- */
 .hero { padding: 40px 0 88px; }
@@ -288,6 +294,11 @@ section[id], main[id] { scroll-margin-top: var(--nav-h, 86px); }
   .nav__links { gap: 18px; font-size: 15px; }
   .brand .wordmark { width: 150px; }
   .brand .mark { height: 40px; }
+  /* links live behind a hamburger on mobile */
+  .nav__toggle { display: flex; }
+  .nav__links { display: none; }
+  .nav.is-open .nav__links { display: flex; order: 1; flex-direction: column; width: 100%; gap: 0; }
+  .nav.is-open .nav__links a { padding: 14px 0; border-top: 1px solid var(--line); }
   .feature__body, .next__body, .partner__body, .pitch, .pillar { padding: 28px; }
   .shots { grid-template-columns: repeat(2, 1fr); }
   .join { padding: 36px 24px; }

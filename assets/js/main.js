@@ -12,12 +12,29 @@
 
   /* ---------- nav: border once scrolled, active link ---------- */
   const nav = $("#nav");
+  const navToggle = $("#navToggle");
+  const setMenu = (open) => {
+    nav.classList.toggle("is-open", open);
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  navToggle.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+  $$("#navLinks a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("click", (e) => { if (!nav.contains(e.target)) setMenu(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("is-open")) { setMenu(false); navToggle.focus(); }
+  });
+
   const onScroll = () => nav.classList.toggle("is-stuck", window.scrollY > 30);
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
-  const setNavH = () => document.documentElement.style.setProperty("--nav-h", nav.offsetHeight + "px");
+  const setNavH = () => {
+    if (nav.classList.contains("is-open")) return; // keep the closed height so anchors don't overshoot
+    document.documentElement.style.setProperty("--nav-h", nav.offsetHeight + "px");
+  };
   setNavH();
-  window.addEventListener("resize", setNavH);
+  if ("ResizeObserver" in window) new ResizeObserver(setNavH).observe(nav);
+  else window.addEventListener("resize", setNavH);
 
   const links = $$('.nav__links a[href^="#"]');
   const spy = new IntersectionObserver((entries) => {
