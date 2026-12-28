@@ -6,6 +6,32 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------- under construction gate ----------
+     Password is checked against its SHA-256 hash. To change it, run in a browser console:
+     crypto.subtle.digest("SHA-256", new TextEncoder().encode("newpass")).then(b => console.log([...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("")))
+     and paste the result below. Note: this only hides the page from casual visitors, it is not real security. */
+  const GATE_HASH = "5dbe0a52bab70010ffebda2380380d42e9383f1acc5a8056d5695b0f0ee9bddd";
+  const gate = $("#gate");
+  if (gate && document.documentElement.classList.contains("locked")) {
+    const pass = $("#gatePass");
+    const err = $("#gateErr");
+    pass.focus();
+    $("#gateForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(pass.value));
+      const hex = [...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, "0")).join("");
+      if (hex === GATE_HASH) {
+        try { localStorage.setItem("ggg-unlocked", "1"); } catch (_) {}
+        document.documentElement.classList.remove("locked");
+        gate.remove();
+      } else {
+        err.textContent = "Wrong password.";
+        gate.classList.remove("is-wrong"); void gate.offsetWidth; gate.classList.add("is-wrong");
+        pass.select();
+      }
+    });
+  }
+
   /* ---------- year ---------- */
   const year = $("#year");
   if (year) year.textContent = new Date().getFullYear();

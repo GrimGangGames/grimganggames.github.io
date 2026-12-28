@@ -308,3 +308,27 @@ section[id], main[id] { scroll-margin-top: var(--nav-h, 86px); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- under construction gate ---------- */
+.gate { display: none; }
+html.locked body > :not(.gate):not(svg) { display: none !important; }
+html.locked body { overflow: hidden; }
+html.locked .gate {
+  display: grid; place-items: center; position: fixed; inset: 0; z-index: 500;
+  background: var(--ink); padding: 32px 16px; text-align: center; overflow-y: auto;
+}
+.gate__box { width: 100%; max-width: 460px; }
+.gate__mark { width: 96px; height: 96px; fill: var(--red); margin: 0 auto 24px; display: block; }
+.gate h1 { font-size: clamp(36px, 8vw, 56px); margin-bottom: 14px; }
+.gate__sub { color: var(--bone-dim); margin-bottom: 28px; }
+.gate__form { display: flex; gap: 10px; }
+.gate__form input {
+  flex: 1; min-width: 0; min-height: 52px; padding: 0 16px; border-radius: 4px;
+  border: 2px solid var(--line-2); background: var(--ink-2); color: var(--bone);
+  font: inherit;
+}
+.gate__form input:focus { border-color: var(--red); outline: none; }
+.gate__err { min-height: 1.5em; margin-top: 12px; color: var(--red-hi); font-size: 16px; }
+.gate.is-wrong .gate__form { animation: gate-shake .35s; }
+@keyframes gate-shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+@media (max-width: 420px) { .gate__form { flex-direction: column; } }
