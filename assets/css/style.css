@@ -260,20 +260,9 @@ a.partner__art:hover img { transform: scale(1.04); }
 .lightbox button:hover { border-color: var(--red); color: var(--red); }
 .lightbox__count { font-family: var(--f-display); letter-spacing: .14em; color: var(--muted); margin-right: auto; margin-left: 8px; }
 
-/* ---------- toast + konami ---------- */
-.toast {
-  position: fixed; left: 50%; bottom: 28px; z-index: 150;
-  transform: translate(-50%, 200%); visibility: hidden;
-  background: var(--red); color: var(--ink); border-radius: 4px;
-  font-family: var(--f-display); font-weight: 700; font-size: 22px; letter-spacing: .08em; text-transform: uppercase;
-  padding: 14px 24px; box-shadow: 0 10px 40px rgba(0, 0, 0, .6);
-  transition: transform .4s var(--ease), visibility .4s;
-  max-width: calc(100vw - 32px); text-align: center;
-}
-.toast.is-up { transform: translate(-50%, 0); visibility: visible; }
-
+/* ---------- konami ---------- */
 .gang-mode .hero__art img { animation: flicker .25s infinite; }
-.gang-mode .footer__secret { color: var(--red); }
+.gang-mode .footer__secret { color: var(--red); font-size: 18px; letter-spacing: .12em; }
 @keyframes flicker { 0%, 100% { opacity: 1; } 40% { opacity: .55; } 60% { opacity: .9; filter: hue-rotate(-30deg) saturate(3); } }
 .shake { animation: shake .5s var(--ease); }
 @keyframes shake {

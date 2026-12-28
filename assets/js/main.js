@@ -83,15 +83,6 @@
     if (e.animationName === "glitch") e.target.classList.remove("glitch");
   });
 
-  const toast = $("#toast");
-  let toastT;
-  const say = (msg) => {
-    toast.textContent = msg;
-    toast.classList.add("is-up");
-    clearTimeout(toastT);
-    toastT = setTimeout(() => toast.classList.remove("is-up"), 3200);
-  };
-
   /* ---------- screenshot lightbox ---------- */
   const lb = $("#lightbox");
   const lbImg = $("#lightboxImg");
@@ -204,7 +195,9 @@
 
   /* ---------- konami code: welcome to the gang ---------- */
   const code = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
-  let pos = 0;
+  let pos = 0, gangT;
+  const secret = $(".footer__secret");
+  const secretHint = secret ? secret.textContent : "";
   document.addEventListener("keydown", (e) => {
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     pos = k === code[pos] ? pos + 1 : (k === code[0] ? 1 : 0);
@@ -217,8 +210,12 @@
         main.classList.add("shake");
       }
       glitch($("#heroArt"));
-      say("☠ Welcome to the gang ☠");
-      setTimeout(() => document.body.classList.remove("gang-mode"), 4000);
+      if (secret) secret.textContent = "☠ Welcome to the gang ☠";
+      clearTimeout(gangT);
+      gangT = setTimeout(() => {
+        document.body.classList.remove("gang-mode");
+        if (secret) secret.textContent = secretHint;
+      }, 4000);
     }
   });
 })();
